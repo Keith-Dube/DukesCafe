@@ -28,16 +28,4 @@ public class MenuItemService {
         return menuItemRepository.findById(id).orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Menu item not found: " + id));
     }
 
-    // CREATE item
-    public MenuItem createMenuItem(MenuItem item) {
-        return menuItemRepository.save(item);
-    }
-
-    // DELETE item
-    public void deleteMenuItem(Long id) {
-        if (!menuItemRepository.existsById(id)) {
-            throw new ResponseStatusException(NOT_FOUND, "Cannot delete. Item not found: " + id);
-        }
-        menuItemRepository.deleteById(id);
-    }
 }
