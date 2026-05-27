@@ -1,8 +1,10 @@
 package com.dukescafe.service;
 
 import com.dukescafe.model.MenuItem;
-import com.dukescafe.repository.MenuItemRepository;
+import com.dukescafe.repository.MenuItemRepository; 
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -22,10 +24,8 @@ public class MenuItemService {
     }
 
     // GET single item
-    public MenuItem getMenuItemById(Long id) {
-        return menuItemRepository.findById(id)
-                .orElseThrow(() ->
-                        new ResponseStatusException(NOT_FOUND, "Menu item not found: " + id));
+    public MenuItem getMenuItemById(@NonNull Long id) {
+        return menuItemRepository.findById(id).orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Menu item not found: " + id));
     }
 
     // CREATE item
