@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { getMenuItems } from "../api/menuApi";
+import {MenuItem} from "../components/MenuItem";
 
-type MenuItem = {
+type MenuItemType = {
   id: number;
   name: string;
   description: string;
@@ -9,7 +10,7 @@ type MenuItem = {
 };
 
 export default function MenuPage() {
-  const [items, setItems] = useState<MenuItem[]>([]);
+  const [items, setItems] = useState<MenuItemType[]>([]);
 
   useEffect(() => {
     getMenuItems().then(setItems);
@@ -21,18 +22,11 @@ export default function MenuPage() {
 
       <div style={{ display: "grid", gap: "10px" }}>
         {items.map((item) => (
-          <div
-            key={item.id}
-            style={{
-              border: "1px solid #ddd",
-              padding: "10px",
-              borderRadius: "8px",
-            }}
-          >
-            <h3>{item.name}</h3>
-            <p>{item.description}</p>
-            <strong>R {item.price}</strong>
-          </div>
+          <MenuItem
+            id={item.id}
+            name={item.name}
+            description={item.description}
+            price={item.price}          />
         ))}
       </div>
     </div>

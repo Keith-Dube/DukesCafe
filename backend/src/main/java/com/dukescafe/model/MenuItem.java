@@ -24,4 +24,6 @@ public class MenuItem {
 
     @Column(nullable = false)
     private BigDecimal price;
+
+    private String image;
 }
