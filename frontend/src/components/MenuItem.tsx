@@ -1,5 +1,6 @@
 import React from "react";
 
+
 interface MenuItemProps {
   id: number;
   name: string;
@@ -27,7 +28,9 @@ export const MenuItem: React.FC<MenuItemProps> = ({
       </div>
 
       {/* Content */}
-      <div className="p-6 md:w-3/5 flex flex-col justify-between">
+      <div className="p-6 md:w-3/5 flex flex-col h-full">
+        
+        {/* Top section */}
         <div>
           <h3 className="text-xl font-bold text-gray-800 tracking-tight">
             {name}
@@ -38,8 +41,8 @@ export const MenuItem: React.FC<MenuItemProps> = ({
           </p>
         </div>
 
-        {/* Footer */}
-        <div className="mt-6 flex items-center justify-between">
+        {/* Bottom section (price pinned down) */}
+        <div className="mt-auto pt-6 flex items-center justify-between">
           <span className="text-2xl font-extrabold text-gray-900">
             R {price?.toFixed(2)}
           </span>

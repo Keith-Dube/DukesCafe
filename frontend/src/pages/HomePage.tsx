@@ -31,7 +31,7 @@ export default function HomePage() {
           </span>
           {/* Added flex justify-center here */}
           <div className="flex justify-center animate-fade-in-up">
-            <Button onClick={handleButtonClick} text="View Menu" />
+            <Button onClick={handleButtonClick} text="View Menu" variant="transparent" size="lg" />
           </div>
         </div>
       </div>

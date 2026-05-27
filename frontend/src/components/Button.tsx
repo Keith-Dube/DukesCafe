@@ -4,7 +4,7 @@ import React from 'react';
 interface ButtonProps {
     children?: React.ReactNode;
     onClick?: () => void;
-    variant?: 'primary' | 'secondary' | 'outline' | 'danger' | 'success';
+    variant?: 'primary' | 'secondary' | 'outline' | 'danger' | 'success' | 'transparent';
     size?: 'sm' | 'md' | 'lg' | 'xl';
     text?: string;
     icon?: React.ReactNode;
@@ -30,6 +30,7 @@ export default function Button({
         outline: "border-2 border-blue-600 text-blue-600 hover:bg-blue-50 focus:ring-blue-500",
         danger: "bg-red-600 hover:bg-red-700 text-white focus:ring-red-500",
         success: "bg-green-600 hover:bg-green-700 text-white focus:ring-green-500",
+        transparent: "bg-transparent border-2 border-white text-white hover:bg-white hover:text-black focus:ring-white",
     };
     
     const sizes: Record<string, string> = {
