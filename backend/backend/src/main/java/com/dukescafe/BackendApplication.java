@@ -1,4 +1,4 @@
-package com.dukescafe.backend;
+package com.dukescafe;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
