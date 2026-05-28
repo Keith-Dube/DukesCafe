@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { getMenuItems } from "../api/menuApi";
 import { MenuItem } from "../components/MenuItem";
+import { useCart } from "../hook/useCart";
 
-// Import all images
+// Images
 import EspressoImg from "../images/menuItems/Espresso.jpg";
 import AmericanoImg from "../images/menuItems/Americano.jpg";
 import LatteImg from "../images/menuItems/Latte.jpg";
@@ -35,46 +37,62 @@ const imageMap: Record<string, string> = {
   "Chai Latte.jpg": ChaiLatteImg,
 };
 
-// Function to get the correct image
-const getImage = (imagePath: string): string => {
-  // Extract just the filename from the path
-  const fileName = imagePath.split('/').pop() || '';
-  // Return the imported image or fallback to the original path
+const getImage = (imagePath: string) => {
+  const fileName = imagePath.split("/").pop() || "";
   return imageMap[fileName] || imagePath;
 };
 
 export default function MenuPage() {
   const [items, setItems] = useState<MenuItemType[]>([]);
+  const { items: cartItems, total } = useCart();
+  const navigate = useNavigate();
 
   useEffect(() => {
     getMenuItems().then((fetchedItems) => {
-      // Map through items and replace image paths with imported images
-      const itemsWithImages = fetchedItems.map((item: MenuItemType) => ({
-        ...item,
-        image: getImage(item.image)
-      }));
-      setItems(itemsWithImages);
+      setItems(
+        fetchedItems.map((item: MenuItemType) => ({
+          ...item,
+          image: getImage(item.image),
+        }))
+      );
     });
   }, []);
 
   return (
-    <div className="p-5 flex flex-col items-center">
-      <h1 className="text-2xl font-bold mb-6">
-        Duke's Café Menu
-      </h1>
+    <div className="min-h-screen flex flex-col">
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-5xl">
-        {items.map((item) => (
-          <MenuItem
-            key={item.id}
-            id={item.id}
-            name={item.name}
-            description={item.description}
-            price={item.price}
-            image={item.image}
-          />
-        ))}
+      {/* FIXED HEADER */}
+      <div className="fixed top-0 left-0 w-full bg-white border-b shadow-sm z-50 p-5">
+        <h1 className="text-2xl font-bold text-center">
+          Duke's Café Menu
+        </h1>
       </div>
+
+      {/* CONTENT AREA (push down + up to avoid overlap) */}
+      <div className="flex-1 pt-20 pb-24 flex flex-col items-center">
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full max-w-5xl">
+          {items.map((item) => (
+            <MenuItem key={item.id} {...item} />
+          ))}
+        </div>
+      </div>
+
+      {/* FIXED CHECKOUT BAR */}
+      {cartItems.length > 0 && (
+        <div className="fixed bottom-0 left-0 w-full bg-white border-t shadow-lg p-4 flex justify-between items-center z-50">
+          <div className="font-semibold">
+            Items: {cartItems.length} | Total: R {total.toFixed(2)}
+          </div>
+
+          <button
+            onClick={() => navigate("/cart")}
+            className="bg-black text-white px-5 py-2 rounded-lg hover:scale-105 transition"
+          >
+            Proceed to Cart
+          </button>
+        </div>
+      )}
     </div>
   );
 }

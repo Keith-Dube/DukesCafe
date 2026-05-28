@@ -10,7 +10,7 @@ export default function AppRoutes() {
     <Routes>
       <Route path="/" element={<HomePage />} />
       <Route path="/menu" element={<MenuPage />} />
-      <Route path="/menu" element={<CartPage />} />
+      <Route path="/cart" element={<CartPage />} />
     </Routes>
   );
 }
