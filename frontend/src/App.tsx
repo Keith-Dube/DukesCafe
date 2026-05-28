@@ -1,14 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import MenuPage from "./pages/MenuPage";
+import AppRoutes from "./routes/AppRoutes";
 
-function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<MenuPage />} />
-      </Routes>
-    </BrowserRouter>
-  );
+export default function App() {
+  return <AppRoutes />;
 }
-
-export default App;

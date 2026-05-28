@@ -1,4 +1,4 @@
-// HomePage.tsx - Modified version
+
 import { useNavigate } from "react-router-dom";
 import Button from "../components/Button";
 import backgroundImage from "../images/pexels-80157002-9060983.jpg";
