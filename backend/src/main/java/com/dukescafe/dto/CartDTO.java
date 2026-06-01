@@ -12,9 +12,6 @@ public class CartDTO {
     private String createdAt;
     private String updatedAt;
     
-    // Constructors
-    public CartDTO() {}
-    
     // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

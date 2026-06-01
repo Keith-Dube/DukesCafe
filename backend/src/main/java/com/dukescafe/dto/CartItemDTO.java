@@ -11,9 +11,6 @@ public class CartItemDTO {
     private Double priceAtTime;
     private Double subtotal;
     
-    // Constructors
-    public CartItemDTO() {}
-    
     // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
