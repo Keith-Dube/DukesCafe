@@ -1,47 +1,44 @@
-import React, { useMemo, useState } from "react";
-import  type {CartItem}  from "../types/cartTypes";
-import { CartContext } from "../context/CartContext";
+import React, { useEffect, useMemo, useState } from "react";
+import type { CartItem } from "../types/cartTypes";
+import  { CartContext } from "../context/CartContext";
+import {
+  getCart,
+  addItem as addItemApi,
+  increaseItem as increaseApi,
+  decreaseItem as decreaseApi,
+  removeItem as removeItemApi,
+} from "../api/cartApi";
 
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [items, setItems] = useState<CartItem[]>([]);
 
-  const addItem = (item: Omit<CartItem, "quantity">) => {
-    setItems((prev) => {
-      const existing = prev.find((i) => i.id === item.id);
+  // Load cart ONCE from backend session
+  useEffect(() => {
+    getCart().then((data) => setItems(data.items ?? []));
+  }, []);
 
-      if (existing) {
-        return prev.map((i) =>
-          i.id === item.id ? { ...i, quantity: i.quantity + 1 } : i
-        );
-      }
 
-      return [...prev, { ...item, quantity: 1 }];
-    });
-  };
+const addItem = async (
+  item: Omit<CartItem, "quantity">
+) => {
+  const updated = await addItemApi(item);
+  setItems(updated.items);
+};
 
-  const increase = (id: number) => {
-    setItems((prev) =>
-      prev.map((i) =>
-        i.id === id ? { ...i, quantity: i.quantity + 1 } : i
-      )
-    );
-  };
+const increase = async (id: number) => {
+  const updated = await increaseApi(id);
+  setItems(updated.items);
+};
 
-  const decrease = (id: number) => {
-    setItems((prev) =>
-      prev
-        .map((i) =>
-          i.id === id ? { ...i, quantity: i.quantity - 1 } : i
-        )
-        .filter((i) => i.quantity > 0)
-    );
-  };
+const decrease = async (id: number) => {
+  const updated = await decreaseApi(id);
+  setItems(updated.items);
+};
 
-  const removeItem = (id: number) => {
-    setItems((prev) => prev.filter((i) => i.id !== id));
-  };
-
-  const clear = () => setItems([]);
+const remove = async (id: number) => {
+  const updated = await removeItemApi(id);
+  setItems(updated.items);
+};
 
   const total = useMemo(
     () => items.reduce((sum, i) => sum + i.price * i.quantity, 0),
@@ -50,7 +47,14 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <CartContext.Provider
-      value={{ items, addItem, removeItem, increase, decrease, clear, total }}
+      value={{
+        items,
+        addItem,
+        increase,
+        decrease,
+        removeItem: remove,
+        total,
+      }}
     >
       {children}
     </CartContext.Provider>

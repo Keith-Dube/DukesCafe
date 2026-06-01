@@ -14,7 +14,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
             public void addCorsMappings(@NonNull  CorsRegistry registry) { 
                 registry.addMapping("/api/**") 
                 .allowedOrigins("http://localhost:5173") 
-                .allowedMethods("*"); 
+                .allowedMethods("*")
+                .allowCredentials(true); 
             } 
         }; 
     } 
