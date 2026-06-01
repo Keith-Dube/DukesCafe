@@ -2,27 +2,35 @@ package com.dukescafe.controller;
 
 import com.dukescafe.model.MenuItem;
 import com.dukescafe.service.MenuItemService;
-import lombok.RequiredArgsConstructor;
-
-import org.springframework.lang.NonNull;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
 
 @RestController
-@RequiredArgsConstructor
-@RequestMapping("/api/menu-items")
+@RequestMapping("/api/menu")
+@CrossOrigin(origins = "http://localhost:5173")
 public class MenuItemController {
-
-    private final MenuItemService menuItemService;
-
+    
+    @Autowired
+    private MenuItemService menuItemService;
+    
     @GetMapping
-    public List<MenuItem> getAll() {
-        return menuItemService.getAllMenuItems();
+    public ResponseEntity<List<MenuItem>> getAllMenuItems() {
+        return ResponseEntity.ok(menuItemService.getAllMenuItems());
     }
-
+    
+    @GetMapping("/available")
+    public ResponseEntity<List<MenuItem>> getAvailableMenuItems() {
+        return ResponseEntity.ok(menuItemService.getAvailableMenuItems());
+    }
+    
     @GetMapping("/{id}")
-    public MenuItem getById(@PathVariable @NonNull Long id) {
-        return menuItemService.getMenuItemById(id);
+    public ResponseEntity<MenuItem> getMenuItemById(@PathVariable Long id) {
+        MenuItem item = menuItemService.getMenuItemById(id);
+        if (item == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(item);
     }
 }
