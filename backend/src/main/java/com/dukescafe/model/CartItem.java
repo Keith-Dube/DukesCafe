@@ -2,7 +2,6 @@ package com.dukescafe.model;
 
 import jakarta.persistence.*;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import java.math.BigDecimal;
 
 @Entity
 @Table(name = "cart_items")
@@ -25,9 +24,8 @@ public class CartItem {
     private Integer quantity;
     
     @Column(nullable = false)
-    private BigDecimal priceAtTime; // Store price when added to cart
+    private Double priceAtTime;
     
-    // Constructors
     public CartItem() {}
     
     public CartItem(MenuItem menuItem, Integer quantity) {
@@ -36,9 +34,8 @@ public class CartItem {
         this.priceAtTime = menuItem.getPrice();
     }
     
-    // Helper method
-    public BigDecimal getSubtotal() {
-        return priceAtTime.multiply(BigDecimal.valueOf(quantity));
+    public double getSubtotal() {
+        return priceAtTime * quantity;
     }
     
     // Getters and Setters
@@ -54,6 +51,6 @@ public class CartItem {
     public Integer getQuantity() { return quantity; }
     public void setQuantity(Integer quantity) { this.quantity = quantity; }
     
-    public BigDecimal getPriceAtTime() { return priceAtTime; }
-    public void setPriceAtTime( BigDecimal priceAtTime) { this.priceAtTime = priceAtTime; }
+    public Double getPriceAtTime() { return priceAtTime; }
+    public void setPriceAtTime(Double priceAtTime) { this.priceAtTime = priceAtTime; }
 }

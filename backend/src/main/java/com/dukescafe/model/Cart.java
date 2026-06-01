@@ -1,11 +1,9 @@
 package com.dukescafe.model;
 
 import jakarta.persistence.*;
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.time.LocalDateTime;
-import java.math.BigDecimal;
 
 @Entity
 @Table(name = "carts")
@@ -15,27 +13,33 @@ public class Cart {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    @Column(unique = true, nullable = false)
-    private String sessionId; // For guest users
+    @Column(unique = true)
+    private String sessionId;
     
-    private Long userId; // For authenticated users (nullable)
+    private Long userId;
     
-    @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    @OneToMany(mappedBy = "cart", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<CartItem> items = new ArrayList<>();
     
-    @Column(nullable = false)
+    @Column(name = "created_at")
     private LocalDateTime createdAt;
     
-    @Column(nullable = false)
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
     
-    // Constructors
-    public Cart() {}
-    
-    public Cart(String sessionId) {
-        this.sessionId = sessionId;
+    public Cart() {
         this.createdAt = LocalDateTime.now();
         this.updatedAt = LocalDateTime.now();
+    }
+    
+    public Cart(String sessionId) {
+        this();
+        this.sessionId = sessionId;
+    }
+    
+    public Cart(Long userId) {
+        this();
+        this.userId = userId;
     }
     
     // Helper methods
@@ -51,9 +55,9 @@ public class Cart {
         this.updatedAt = LocalDateTime.now();
     }
     
-    public BigDecimal getTotalPrice() {
+    public double getTotalPrice() {
         return items.stream()
-            .mapToBigDecimal(CartItem::getSubtotal)
+            .mapToDouble(CartItem::getSubtotal)
             .sum();
     }
     
